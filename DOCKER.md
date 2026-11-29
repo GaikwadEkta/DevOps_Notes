@@ -82,6 +82,7 @@ Using Docker, we can run multiple containers on the same host OS without install
 - Hypervisor
 - Multiple virtual machines
 - Each VM has its own guest OS, libraries and application.
+  
 **Docker container architecture:**
 - Physical hardware
 - Host operating system
