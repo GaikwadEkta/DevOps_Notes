@@ -150,3 +150,29 @@ container is created from a Docker image and is used to run the application.
 
 <img width="1279" height="720" alt="image" src="https://github.com/user-attachments/assets/86b6aef9-f2b1-4d02-a8d9-e62e4088d62d" />
 
+
+**Main components of Docker Architecture**
+Docker architecture has three main components:
+
+**A. Docker Client**
+- First, Docker Client is the interface through which users interact with Docker. 
+- We execute Docker commands using the Docker CLI, such as docker run, docker pull and docker build.
+- The Docker Client sends these requests to Docker Daemon through the Docker API.
+
+**B. Docker Daemon**
+- Second, Docker Daemon is a background service that manages Docker objects such as images, containers, networks and volumes.
+- It receives requests from Docker Client and performs the actual operations, such as pulling images, creating containers and starting containers.
+
+**C. Docker Registry**
+- Third, Docker Registry is used to store and distribute Docker images.
+- For example, Docker Hub is a public registry where we can find and download images like Nginx, Ubuntu and MySQL. We can also use private registries such as Amazon ECR.
+
+**Let me explain this with a practical example.**
+
+- Suppose I want to run an Nginx web server using Docker.
+- First, I execute the command docker run nginx in my terminal using Docker client.
+- The Docker Client sends this request to Docker Daemon.
+- The Docker Daemon checks whether the Nginx image is available locally.
+- If the image is not available, Docker Daemon pulls the Nginx image from Docker Hub.
+- After downloading the image, Docker Daemon creates a container using that image and starts it.
+- Finally, the Nginx web server starts running inside the container.
