@@ -146,3 +146,7 @@ container is created from a Docker image and is used to run the application.
 - Ubuntu image → Ubuntu container
 
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------
+**13) Explain Docker Architechture**
+
+<img width="1279" height="720" alt="image" src="https://github.com/user-attachments/assets/86b6aef9-f2b1-4d02-a8d9-e62e4088d62d" />
+
