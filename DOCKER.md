@@ -63,9 +63,9 @@ How does it work?
 
 ----------------------
 **Important terms:**
-**Dockerfile -->**	Instructions to build an image
-**Docker Image -->**	Read-only template used to create containers
-**Docker Container -->**	Running instance of an image
+- **Dockerfile -->**	Instructions to build an image
+- **Docker Image -->**	Read-only template used to create containers
+- **Docker Container -->**	Running instance of an image
 
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -167,6 +167,18 @@ Docker architecture has three main components:
 - Third, Docker Registry is used to store and distribute Docker images.
 - For example, Docker Hub is a public registry where we can find and download images like Nginx, Ubuntu and MySQL. We can also use private registries such as Amazon ECR.
 
+**D. Docker Host**
+- A Docker Host is a physical or virtual machine on which Docker Engine is installed and Docker containers are built, created and run."
+- Example: An AWS EC2 Ubuntu instance with Docker Engine installed is a Docker Host.
+
+**E. Docker Image**
+- "A Docker Image is a read-only template used to create containers
+- Example. nginx image, ubuntu image, mysql image
+
+**F. Docker Container**
+- Docker Container is a running instance of an image.
+- Example. Nginx image --> container 1 , container 2, container 3 (one image can be used to create multiple containers).
+
 **Let me explain this with a practical example.**
 
 - Suppose I want to run an Nginx web server using Docker.
@@ -176,3 +188,5 @@ Docker architecture has three main components:
 - If the image is not available, Docker Daemon pulls the Nginx image from Docker Hub.
 - After downloading the image, Docker Daemon creates a container using that image and starts it.
 - Finally, the Nginx web server starts running inside the container.
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------
