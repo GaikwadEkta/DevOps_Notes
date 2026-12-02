@@ -179,14 +179,60 @@ Docker architecture has three main components:
 - Docker Container is a running instance of an image.
 - Example. Nginx image --> container 1 , container 2, container 3 (one image can be used to create multiple containers).
 
+**G. Docker Hub**
+- Docker Hub is a public container registry where docker images can be stored and downloaded.
+- Example. **docker pull nginx** - docker searches the registry & downloads nginx image.
+
 **Let me explain this with a practical example.**
 
 - Suppose I want to run an Nginx web server using Docker.
-- First, I execute the command docker run nginx in my terminal using Docker client.
+- First, I execute the command **docker run nginx** in my terminal using Docker client.
 - The Docker Client sends this request to Docker Daemon.
 - The Docker Daemon checks whether the Nginx image is available locally.
 - If the image is not available, Docker Daemon pulls the Nginx image from Docker Hub.
 - After downloading the image, Docker Daemon creates a container using that image and starts it.
 - Finally, the Nginx web server starts running inside the container.
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+**14) Explain Docker Volume**
+
+- A Docker Volume is a mechanism used to persist data generated or used by Docker containers. It allows data to be stored outside the container's writable layer, so the data remains available even if the container is deleted or recreated.
+- In simple words - **Docker Volume is used to store data permanently, even if a container is deleted.**
+
+- **Why do we use Docker Volume?**
+- Suppose we are running a MySQL database inside a Docker container.
+- We create a MySQL container.
+- We store customer records inside the database.
+- Now, suppose the container gets deleted.
+- Without persistent storage, data stored only in the container's writable layer will be lost.
+- Docker Volume solves this problem.
+- We store database data in a Docker Volume instead of keeping it only inside the container.
+- Even if the container is deleted, the volume and its data remain available.
+
+- **3. How Docker Volume works**
+- Understand this example:
+1. We create a Docker Volume.
+2. We attach the volume to a container.
+3. The application writes data into the volume.
+4. The container gets deleted.
+5. The volume remains available with the stored data.
+6. We can attach the same volume to a new container.
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+**15) Explain Docker Network and Types of Docker Network**
+
+- Docker Network provides networking functionality that allows Docker containers to communicate with the Docker Host, other containers, external networks & internet.
+- Example: Suppose we have a web application running inside one container and a MySQL database running inside another container.
+- Web container needs to communicate with the MySQL container.
+- Docker Networking allows these containers to communicate with each other.
+
+-**Types of Docker Network**
+- Bridge Network
+- Host Network
+- None Network
+- MacVlan Network
+- Overlay Network
 
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------
