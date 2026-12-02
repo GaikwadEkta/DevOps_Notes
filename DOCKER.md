@@ -1,34 +1,34 @@
 
 **1) What is Docker?**
-Docker is an open-source containerization platform used to build, package, deploy and run applications inside lightweight, isolated environments called containers. 
+- Docker is an open-source containerization platform used to build, package, deploy and run applications inside lightweight, isolated environments called containers. 
 OR 
-Docker is an open-source containerization platform used to package an application along with its dependencies, libraries, configuration and runtime environments into a container.
+- Docker is an open-source containerization platform used to package an application along with its dependencies, libraries, configuration and runtime environments into a container.
 
 ------------------
 **Real-world use cases of Docker:**
 **1. Microservices architecture -**
-Run different application services in separate containers, such as user service, payment service and order service.
+- Run different application services in separate containers, such as user service, payment service and order service.
 **2. CI/CD pipeline -**
-Jenkins can build Docker images and deploy containers as part of an automated pipeline.
+- Jenkins can build Docker images and deploy containers as part of an automated pipeline.
 **3. Cloud deployment -** 
-Dockerized applications can be deployed using AWS ECS, EKS and other container platforms.
+- Dockerized applications can be deployed using AWS ECS, EKS and other container platforms.
 **4. Development environment -**
-Developers can run applications and databases in containers without installing every dependency directly on their laptops.
+- Developers can run applications and databases in containers without installing every dependency directly on their laptops.
 
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------
 **2) Why we use Docker?**
 **Interview answer:**
-**"We use Docker to containerize applications. It helps us maintain consistency across development, testing and production environments. It also provides isolation, portability and efficient resource utilization."**
+**"- We use Docker to containerize applications. It helps us maintain consistency across development, testing and production environments. It also provides isolation, portability and efficient resource utilization."**
 
 -------------------
 **Advantages:**
-**Portability:** Run the same containerized application across compatible environments.
-**Lightweight:** Containers don't need a separate full guest OS.
-**Scalability:** Easily create multiple container instances when application demand increases.
-**Isolation:** Applications run in separate isolated environments.
-**Faster deployment:** Containers can start quickly.
-**Consistency:** Reduces environment-related issues.
-**Resource efficiency:** Multiple containers can share the host operating system kernel.
+- **Portability:** Run the same containerized application across compatible environments.
+- **Lightweight:** Containers don't need a separate full guest OS.
+- **Scalability:** Easily create multiple container instances when application demand increases.
+- **Isolation:** Applications run in separate isolated environments.
+- **Faster deployment:** Containers can start quickly.
+- **Consistency:** Reduces environment-related issues.
+- **Resource efficiency:** Multiple containers can share the host operating system kernel.
 
 Suppose we develop a Python application on our laptop.
 
@@ -51,7 +51,7 @@ Docker application सोबत लागणाऱ्या dependencies आण�
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 **3) What is Containerization?**
-Containerization is a process of packaging an application and its dependencies into a lightweight, portable and isolated unit called a container.
+- Containerization is a process of packaging an application and its dependencies into a lightweight, portable and isolated unit called a container.
 
 How does it work?
 1. Developer writes application code.
@@ -70,11 +70,11 @@ How does it work?
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 **4) Container vs Virtual Machine (VM)**
-Suppose we have one physical server.
-Using virtualization, we can create three VMs, each having its own operating system.
-Using Docker, we can run multiple containers on the same host OS without installing a separate full operating system for every container.
+- Suppose we have one physical server.
+- Using virtualization, we can create three VMs, each having its own operating system.
+- Using Docker, we can run multiple containers on the same host OS without installing a separate full operating system for every container.
 
-"The **main difference** is that virtual machines require a separate guest operating system, whereas Docker containers share the host operating system kernel. That's why containers are generally lightweight and start faster than virtual machines."
+- "The **main difference** is that virtual machines require a separate guest operating system, whereas Docker containers share the host operating system kernel. - - That's why containers are generally lightweight and start faster than virtual machines."
 
 **Virtual Machine architecture:**
 - Physical hardware
@@ -96,12 +96,12 @@ Using Docker, we can run multiple containers on the same host OS without install
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 **5) Can Docker containers run different operating systems?**
-"Containers share the host kernel, so they cannot independently run a completely different kernel. For example, Linux containers require a Linux kernel. On Windows and macOS, Docker Desktop uses a Linux virtual machine to run Linux containers."
+- "Containers share the host kernel, so they cannot independently run a completely different kernel. For example, Linux containers require a Linux kernel. On Windows and macOS, Docker Desktop uses a Linux virtual machine to run Linux containers."
 
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 **6) Are Docker containers completely isolated?**
-"No. Docker containers provide process and resource isolation using Linux kernel features such as namespaces and cgroups, but they share the host kernel. They are not equivalent to full virtual machines in terms of isolation."
+- "No. Docker containers provide process and resource isolation using Linux kernel features such as namespaces and cgroups, but they share the host kernel. They are not equivalent to full virtual machines in terms of isolation."
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
