@@ -182,7 +182,8 @@ Docker architecture has three main components:
 **G. Docker Hub**
 - Docker Hub is a public container registry where docker images can be stored and downloaded.
 - Example. **docker pull nginx** - docker searches the registry & downloads nginx image.
-
+- Docker follows a client-server architecture. It mainly consists of three components: Docker Client, Docker Daemon and Docker Registry.
+- These components work together to build, download, create and run Docker containers.
 **Let me explain this with a practical example.**
 
 - Suppose I want to run an Nginx web server using Docker.
@@ -235,4 +236,86 @@ Docker architecture has three main components:
 - MacVlan Network
 - Overlay Network
 
+- **1) Bridge Network :**
+
+- Bridge is the default network driver in Docker. It allows containers running on the same Docker Host to communicate with each other using a private internal network.
+- **How does Bridge Network work?**
+- Suppose we have two containers:
+- Container 1: Nginx (Web Server) - 172.18.0.2
+- Container 2: MySQL (Database) - 172.18.0.3
+- Both containers are connected to the same bridge network. They can communicate with each other using their container names or IP addresses (on a user-defined bridge network).
+- **(docker run -itd --name c1 ubuntu)** The docker gets an IP address from the docker bridge network. 
+- Both containers can communicate through Docker network.
+
+- **2) Host Network :**
+
+- In host network, the container shares the host's network namespace.
+- Host Network is a Docker network driver in which the container shares the network namespace of the Docker Host. It does not get a separate container IP address.
+- **How does Host Network work?**
+- Suppose Docker is installed on an Ubuntu server.
+- When we run a container using host networking, the container directly uses the host's network interfaces and IP address.
+- **What is the main advantage of Host Network?**
+- It can reduce networking overhead because the container directly uses the host network stack without Docker bridge networking and NAT.
+
+- **3) None Network :**
+
+- None Network is a Docker network driver that disables external network connectivity for a container. The container has only its loopback interface and cannot communicate through an external network interface."
+- **How does None Network work?**
+- When we run a container using None Network, Docker does not connect it to a normal Docker network.
+
+- **4) Macvlan Network :**
+- Macvlan is a Docker network driver that allows containers to have their own MAC addresses and appear as separate physical devices on the host network.
+- **How does Macvlan Network work?**
+- Suppose we have a physical server connected to a LAN network.
+- Normally, containers use Docker bridge networking and may communicate externally through NAT.
+- With Macvlan:
+- Each container can have its own MAC address.
+- Containers can receive their own IP addresses from the LAN subnet.
+- Containers can appear as separate devices on the physical network.
+- External devices on the LAN can communicate directly with those containers, subject to network and firewall configuration.
+- Macvlan allows containers to appear as physical devices on the network.
+- Each container can have its own MAC address.
+- MacVlan is useful when containers need to appear directly on the physical network as separate network devices.
+
+- **5) Overlay Network :**
+
+- Overlay Network is a Docker network driver that enables communication between containers running on different Docker Hosts. It creates a virtual network across multiple Docker hosts.
+- **How does Overlay Network work?**
+- Suppose we have two different Docker Hosts:
+- Docker Host 1: Running Web Container.
+- Docker Host 2: Running Database Container.
+- Normally, these containers are on different machines.
+- **Overlay Network allows containers on different Docker Hosts to communicate through a shared virtual network.**
+---------------------------
+**Interview Answer**
+- Docker Networking is a mechanism that enables communication between Docker containers, the Docker Host and external networks.
+- It allows containers to communicate with each other, access applications and services, and connect to external systems such as databases or the internet.
+- Docker provides different network drivers depending on the communication and isolation requirements.
+- For example, suppose we have a web application running in one container and a MySQL database running in another container.
+- The web application needs to communicate with the database.
+- We can connect both containers to the same user-defined bridge network. Docker provides network connectivity and DNS-based service discovery, allowing the web container to communicate with the database container using its container name.
+- Similarly, Docker networking allows containers to communicate with external networks and other Docker hosts depending on the network driver used.
+- **"Docker provides several network drivers. The main ones are Bridge, Host, None, Overlay and Macvlan."**
+- **Bridge** --> Used for communication between containers on the same Docker Host.
+- **Host** --> Container shares the host's network namespace and does not get a separate container IP.
+- **None** --> Provides network isolation without external network connectivity.
+- **Overlay** -->	Enables communication between containers running on different Docker Hosts.
+- **MacVlan**	--> Makes containers appear as separate physical devices on the LAN with their own MAC addresses.
+- **How docker networking works -**
+- When we create a container, Docker connects it to a network using the selected network driver. Docker configures the necessary network interfaces and connectivity. Depending on the network driver, containers can communicate with other containers, the host or external networks.
+- For example, bridge networking uses a virtual bridge on the host, while overlay networking enables communication across multiple hosts.
+- docker network create app-network
+docker run -d \
+  --name database \
+  --network app-network \
+  mysql
+
+docker run -d \
+  --name web \
+  --network app-network \
+  nginx
+
+- Here, I created a user-defined bridge network called app-network and connected both containers to it. They can communicate with each other over this network. In a real application, the web application would connect to MySQL using the database container's name and the appropriate database port.
+- "So, Docker Networking helps establish secure and flexible communication between containers and external systems. The appropriate network driver is selected based on whether we need single-host communication, host-level networking, isolation, multi-host communication or direct LAN connectivity."
+  
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------
