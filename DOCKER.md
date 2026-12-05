@@ -6,6 +6,7 @@ OR
 
 ------------------
 **Real-world use cases of Docker:**
+
 **1. Microservices architecture -**
 - Run different application services in separate containers, such as user service, payment service and order service.
 **2. CI/CD pipeline -**
