@@ -7,14 +7,10 @@ OR
 ------------------
 **Real-world use cases of Docker:**
 
-**1. Microservices architecture -**
-- Run different application services in separate containers, such as user service, payment service and order service.
-**2. CI/CD pipeline -**
-- Jenkins can build Docker images and deploy containers as part of an automated pipeline.
-**3. Cloud deployment -** 
-- Dockerized applications can be deployed using AWS ECS, EKS and other container platforms.
-**4. Development environment -**
-- Developers can run applications and databases in containers without installing every dependency directly on their laptops.
+**1. Microservices architecture -** Run different application services in separate containers, such as user service, payment service and order service.
+**2. CI/CD pipeline -** Jenkins can build Docker images and deploy containers as part of an automated pipeline.
+**3. Cloud deployment -** Dockerized applications can be deployed using AWS ECS, EKS and other container platforms.
+**4. Development environment -** Developers can run applications and databases in containers without installing every dependency directly on their laptops.
 
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------
 **2) Why we use Docker?**
