@@ -631,3 +631,140 @@ CMD ["java", "-jar", "app.jar"]
 - First, I would check the container status using docker ps. Then I would inspect its logs using docker logs, review health-check results using docker inspect, and verify whether the application process and endpoint are responding. I would check resource utilization and network connectivity as well. Based on the root cause, I would restart or troubleshoot the application and address the underlying issue.
 
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------
+## Mostly used docker commands
+
+## 1. Docker Image Commands
+
+| Command | Use Case |
+|---|---|
+| `docker images` | List all locally available Docker images. |
+| `docker pull nginx` | Download an image from a Docker registry. |
+| `docker build -t myapp:1.0 .` | Build a Docker image from a Dockerfile. |
+| `docker rmi nginx` | Remove a Docker image from the local system. |
+| `docker tag myapp:1.0 username/myapp:1.0` | Assign a new tag or repository name to an image. |
+| `docker push username/myapp:1.0` | Upload an image to Docker Hub or another configured registry. |
+| `docker history nginx` | View the image layer history. |
+| `docker inspect nginx` | Inspect detailed image configuration and metadata. |
+| `docker save -o nginx.tar nginx` | Save an image as a tar archive. |
+| `docker load -i nginx.tar` | Load a Docker image from a tar archive. |
+
+## 2. Docker Container Commands
+
+| Command | Use Case |
+|---|---|
+| `docker run nginx` | Create and start a container from an image. |
+| `docker run -d nginx` | Run a container in detached/background mode. |
+| `docker run -it ubuntu bash` | Run a container interactively and open a Bash shell. |
+| `docker run --name web nginx` | Create a container with a specified name. |
+| `docker run -d -p 8080:80 nginx` | Map host port 8080 to container port 80. |
+| `docker run --rm nginx` | Automatically remove the container after it exits. |
+| `docker run -e APP_ENV=production nginx` | Pass an environment variable to a container. |
+| `docker run -v appdata:/data nginx` | Mount a Docker volume inside a container. |
+| `docker run --memory=512m --cpus=1.5 nginx` | Limit container memory and CPU resources. |
+| `docker create nginx` | Create a container without starting it. |
+| `docker ps` | List currently running containers. |
+| `docker ps -a` | List all containers, including stopped ones. |
+| `docker start container_name` | Start an existing stopped container. |
+| `docker stop container_name` | Gracefully stop a running container. |
+| `docker restart container_name` | Restart a container. |
+| `docker pause container_name` | Pause processes inside a container. |
+| `docker unpause container_name` | Resume a paused container. |
+| `docker kill container_name` | Immediately send a kill signal to a container. |
+| `docker rm container_name` | Remove a stopped container. |
+| `docker rm -f container_name` | Forcefully remove a running or stopped container. |
+| `docker rename old_name new_name` | Rename a container. |
+
+## 3. Docker Network Commands
+
+| Command | Use Case |
+|---|---|
+| `docker network ls` | List all Docker networks. |
+| `docker network create mynetwork` | Create a custom Docker network. |
+| `docker network inspect mynetwork` | View detailed network configuration and connected containers. |
+| `docker network connect mynetwork container_name` | Connect an existing container to a network. |
+| `docker network disconnect mynetwork container_name` | Disconnect a container from a network. |
+| `docker network rm mynetwork` | Remove a Docker network. |
+| `docker network prune` | Remove unused Docker networks. |
+| `docker run -d --network mynetwork nginx` | Run a container connected to a specified network. |
+
+## 4. Docker Volume Commands
+
+| Command | Use Case |
+|---|---|
+| `docker volume ls` | List all Docker volumes. |
+| `docker volume create myvolume` | Create a named Docker volume. |
+| `docker volume inspect myvolume` | View detailed information about a volume. |
+| `docker volume rm myvolume` | Remove a volume that is no longer in use. |
+| `docker volume prune` | Remove unused Docker volumes. |
+| `docker run -d -v myvolume:/data nginx` | Mount a named volume inside a container. |
+| `docker run -d --mount source=myvolume,target=/data nginx` | Mount a named volume using the explicit mount syntax. |
+
+## 5. Docker Troubleshooting Commands
+
+| Command | Use Case |
+|---|---|
+| `docker logs container_name` | View container application logs. |
+| `docker logs -f container_name` | Follow container logs continuously. |
+| `docker logs --tail 100 container_name` | Display the last 100 log lines. |
+| `docker exec -it container_name bash` | Open an interactive Bash shell inside a running container. |
+| `docker exec -it container_name sh` | Open a shell when Bash is unavailable. |
+| `docker inspect container_name` | Inspect container configuration, state, networking, and mounts. |
+| `docker stats` | Monitor live container CPU, memory, network, and block I/O usage. |
+| `docker top container_name` | Display processes running inside a container. |
+| `docker events` | Monitor real-time events from the Docker Engine. |
+| `docker port container_name` | Display the container's port mappings. |
+
+## 6. Docker Registry Commands
+
+| Command | Use Case |
+|---|---|
+| `docker login` | Authenticate with a container registry. |
+| `docker logout` | Log out from a container registry. |
+| `docker pull username/myapp:1.0` | Download an image from a registry. |
+| `docker push username/myapp:1.0` | Upload an image to a registry. |
+| `docker search nginx` | Search Docker Hub for images. |
+| `docker tag myapp:1.0 username/myapp:1.0` | Tag an image before pushing it to a registry. |
+
+## 7. Docker Compose Commands
+
+| Command | Use Case |
+|---|---|
+| `docker compose up` | Create and start services defined in the Compose file. |
+| `docker compose up -d` | Start Compose services in the background. |
+| `docker compose down` | Stop and remove Compose containers and project networks. |
+| `docker compose ps` | List Compose project services and their status. |
+| `docker compose logs` | View logs from Compose services. |
+| `docker compose logs -f` | Follow Compose service logs continuously. |
+| `docker compose build` | Build or rebuild service images. |
+| `docker compose pull` | Pull service images from registries. |
+| `docker compose restart` | Restart Compose services. |
+| `docker compose stop` | Stop Compose services without removing them. |
+| `docker compose start` | Start previously stopped Compose services. |
+| `docker compose exec app sh` | Execute a command inside a running Compose service container. |
+| `docker compose config` | Validate and display the resolved Compose configuration. |
+
+## 8. Docker Cleanup Commands
+
+| Command | Use Case |
+|---|---|
+| `docker system df` | Display Docker disk usage. |
+| `docker container prune` | Remove stopped containers. |
+| `docker image prune` | Remove dangling images. |
+| `docker image prune -a` | Remove unused images not referenced by containers. |
+| `docker volume prune` | Remove unused volumes. |
+| `docker network prune` | Remove unused networks. |
+| `docker system prune` | Remove unused containers, networks, dangling images, and build cache. |
+| `docker system prune -a` | Remove more unused images along with other eligible resources. |
+| `docker builder prune` | Remove unused build cache. |
+
+**Caution:** Cleanup commands can delete resources and data. Review what is unused before executing them.
+
+## 9. Docker System Commands
+
+| Command | Use Case |
+|---|---|
+| `docker --version` | Display Docker CLI version. |
+| `docker info` | Display Docker Engine system information. |
+| `docker help` | Display Docker command help. |
+| `docker system df` | Check Docker resource disk consumption. |
+| `docker system events` | View Docker Engine events. |
