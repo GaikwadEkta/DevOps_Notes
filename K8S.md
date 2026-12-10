@@ -57,6 +57,7 @@ Self-healing is the ability of Kubernetes to automatically recover from certain 
 For example, if a Pod crashes, Kubernetes detects that the desired number of replicas is not available and creates a replacement Pod.
 
 Important: Kubernetes does not necessarily bring back the exact same Pod. It can create a new Pod with a different name and IP address.
+
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ## Q6. What is the difference between Docker and Kubernetes?
 ## Docker	                         
