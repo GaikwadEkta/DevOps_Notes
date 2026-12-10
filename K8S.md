@@ -13,6 +13,7 @@ It helps manage containers across multiple servers and provides features such as
 Originally developed by Google, now maintained by CNCF (Cloud Native Computing Foundation)
 # Example:
 If an application runs in multiple containers across different servers, Kubernetes manages those containers, monitors their health, and replaces failed containers automatically.
+
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ## Q2. Why do we need Kubernetes?
 
@@ -27,12 +28,14 @@ Load balancing --> 	      Distributes traffic across application instances
 Self-healing	-->         Recreates failed Pods
 Automation	-->           Automates deployments, updates, and rollbacks
 Portability	-->           Supports cloud, on-premises, and hybrid environments
+
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ## Q3. What is container orchestration?
 
 Container orchestration is the automated management of containerized applications, including deployment, scheduling, scaling, networking, and recovery.
 
 For example, Docker can run individual containers, while Kubernetes orchestrates containers across multiple nodes and manages their lifecycle.
+
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ## Q4. What are the major advantages of Kubernetes?
 
@@ -71,6 +74,7 @@ Important: Kubernetes does not necessarily bring back the exact same Pod. It can
   
 Interview answer:
 Docker is primarily used to build and run containers, whereas Kubernetes is used to orchestrate and manage containerized applications across multiple nodes.
+
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ## Kubernates Architechture
 
@@ -105,6 +109,7 @@ On the Worker Node side, we have Kubelet, Container Runtime, and Kube-proxy, whe
 Kubelet communicates with the API Server and ensures that the assigned Pods are running. The Container Runtime is responsible for running containers, and Kube-proxy implements Service networking rules to enable communication between applications.
 When we deploy an application using Kubernetes, the API Server processes the request, the controllers create the required Pods, the Scheduler assigns them to Worker Nodes, and Kubelet works with the Container Runtime to start the containers.
 Kubernetes continuously monitors the cluster and provides features such as self-healing, scaling, high availability, and automated application management."
+
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ## Q8. What is the Control Plane in Kubernetes?
 
@@ -116,6 +121,7 @@ API Server	  -->       Entry point for Kubernetes API requests, when we run **ku
 etcd	        -->       Database of k8s, Stores cluster state(which pod is running, configs, secrets)
 Scheduler	    -->       Assigns Pods to suitable nodes(Ex. if node 1 has more cpu free --> it selects node 1)
 Controller Manager -->	Runs controllers to maintain desired state. If a pod crashes it creates a new one.
+
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ## Q9. What is a Worker Node?
 
@@ -128,6 +134,7 @@ Kubelet            -->          Kubelet is an agent running on each Worker Node.
 Container Runtime  -->          A Container Runtime is responsible for running containers. K8s communicates with compatible runtimes through the Container Runtime Interface (CRI)
 Kube-proxy, where deployed -->  Handles networking, Manages service traffic routing
 Pods               -->          It is a smallest deployment unit in k8s. (we don't deploy containers directly in k8s, we deploy them inside pod)
+
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ## Scenario based Questions
@@ -201,6 +208,7 @@ This displays additional information, including the node where the Pod is runnin
 
 For a specific Pod:
 kubectl get pod <pod-name> -o wide
+
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ## Q16. Explain the complete flow when you execute kubectl apply -f deployment.yaml in Kubernetes.
 
@@ -239,6 +247,7 @@ Step 10: Application becomes available
 Once the application is running and passes its configured readiness checks, it can become available to receive traffic through the appropriate Service or ingress mechanism.
 
 Kubernetes continuously monitors the desired and actual state and reconciles differences.
+
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ## Q17. What is a Kubernetes Service?
@@ -326,6 +335,7 @@ spec:
 
 ## Scenario question: You deployed an application on EKS and want users to access it through a public cloud load balancer. Which Service type could you use?
 Answer: LoadBalancer, assuming the cluster has the required AWS load-balancer integration and configuration.
+
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ## Scenario-Based - K8s Service
 ## Q23. Your Pod IP changes after restart. How will the frontend access the backend?
