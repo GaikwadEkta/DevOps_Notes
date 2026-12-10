@@ -86,7 +86,7 @@ Docker is primarily used to build and run containers, whereas Kubernetes is used
 Kubernetes architecture is divided into two major parts:
 1. Control Plane/Master Node
 2. Data plane/Worker Node
-## The Control Plane manages the cluster and makes decisions, while Worker Nodes run the application workloads.
+The Control Plane manages the cluster and makes decisions, while Worker Nodes run the application workloads.
 
 ## The Control Plane/Master Node contains:
 - API Server
