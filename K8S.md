@@ -315,7 +315,8 @@ spec:
 External access:
 http://<NodeIP>:30080
 
-## Scenario question: You want to expose an application externally for testing without provisioning a cloud load balancer. Which Service type would you use?
+## Scenario question: 
+You want to expose an application externally for testing without provisioning a cloud load balancer. Which Service type would you use?
 Answer: NodePort, because it exposes the application through a port on the Kubernetes nodes.
 
 ## Q22. What is LoadBalancer Service?
@@ -334,7 +335,8 @@ spec:
     - port: 80
       targetPort: 8080
 
-## Scenario question: You deployed an application on EKS and want users to access it through a public cloud load balancer. Which Service type could you use?
+## Scenario question: 
+You deployed an application on EKS and want users to access it through a public cloud load balancer. Which Service type could you use?
 Answer: LoadBalancer, assuming the cluster has the required AWS load-balancer integration and configuration.
 
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------
