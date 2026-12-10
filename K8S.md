@@ -289,7 +289,8 @@ spec:
     - port: 80
       targetPort: 8080
 
-## Scenario question: Your frontend application needs to communicate with backend Pods, but you don't want the backend exposed externally. Which Service would you use?
+## Scenario question: 
+Your frontend application needs to communicate with backend Pods, but you don't want the backend exposed externally. Which Service would you use?
 Answer: ClusterIP, because it provides internal cluster access without directly exposing the Service externally.
 
 ## Q21. What is NodePort?
