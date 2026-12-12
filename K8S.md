@@ -929,7 +929,7 @@ kubectl get networkpolicy -A
 - Yes. Kubernetes networking normally allows Pod communication across namespaces unless restrictions are applied.
 - They can communicate using a Service DNS name, for example:
 api-service.dev.svc.cluster.local
--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ## Q89.What is RBAC?
 - RBAC stands for Role-Based Access Control.
@@ -939,20 +939,24 @@ For example:
 - A DevOps engineer can deploy applications.
 - An administrator can manage cluster resources.
 
-RBAC components
-Component	Purpose
-Role	Defines permissions within a namespace
-RoleBinding	Assigns a Role to a user, group, or ServiceAccount within a namespace
-ClusterRole	Defines cluster-wide or reusable permissions
-ClusterRoleBinding	Assigns ClusterRole permissions at cluster scope
+## RBAC components
+## Component	  Purpose
+Role	      --> Defines permissions within a namespace
+RoleBinding	--> Assigns a Role to a user, group, or ServiceAccount within a namespace
+ClusterRole	--> Defines cluster-wide or reusable permissions
+ClusterRoleBinding --> Assigns ClusterRole permissions at cluster scope
 
-Role vs ClusterRole
-Role	ClusterRole
-Namespace-scoped	Cluster-scoped permissions or reusable rules
-Access to resources within a namespace	Can grant access to cluster-scoped resources or namespaced resources across namespaces when bound cluster-wide
-Bound using RoleBinding	Bound using ClusterRoleBinding or RoleBinding
+## Role vs ClusterRole
+## Role
+Namespace-scoped	
+Access to resources within a namespace	
+Bound using RoleBinding	
+## ClusterRole
+Cluster-scoped permissions or reusable rules
+Can grant access to cluster-scoped resources or namespaced resources across namespaces when bound cluster-wide
+Bound using ClusterRoleBinding or RoleBinding
 
-Example: Role YAML
+## Example: Role YAML
 Allow viewing Pods in a namespace:
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
@@ -979,28 +983,30 @@ roleRef:
   kind: Role
   name: pod-reader
   apiGroup: rbac.authorization.k8s.io
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
+## Q90. How do you give a developer read-only access to Pods?
+- "I create a Role with get, list and watch permissions for Pods and bind it to the developer using a RoleBinding. This follows the principle of least privilege."
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-Interview question: How do you give a developer read-only access to Pods?
-Answer:
-
-"I create a Role with get, list and watch permissions for Pods and bind it to the developer using a RoleBinding. This follows the principle of least privilege."
-
-2. ServiceAccount
-What is a ServiceAccount?
-A ServiceAccount provides an identity to applications or processes running inside Kubernetes.
-
-It allows workloads to authenticate to the Kubernetes API when they need to interact with cluster resources.
-
+## Q91. What is a ServiceAccount?
+- A ServiceAccount provides an identity to applications or processes running inside Kubernetes.
+- It allows workloads to authenticate to the Kubernetes API when they need to interact with cluster resources.
 Examples:
 - A Pod accessing Kubernetes API.
 - A deployment automation process.
 - An application reading specific Kubernetes resources.
-User account vs ServiceAccount
-User	ServiceAccount
-Represents a human or external identity	Represents an application/workload identity
-Used by developers and administrators	Used by Pods and automated processes
-Managed through external identity systems or cluster authentication	Kubernetes resource
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+## User account vs ServiceAccount
+## User	
+Represents a human or external identity	
+Used by developers and administrators	
+Managed through external identity systems or cluster authentication	
+## ServiceAccount
+Represents an application/workload identity
+Used by Pods and automated processes
+Kubernetes resource
 
 Example
 apiVersion: v1
@@ -1020,44 +1026,51 @@ spec:
   containers:
     - name: nginx
       image: nginx
+      
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
+## Q92. Why do we use ServiceAccounts?
+- "We use ServiceAccounts to provide identities to applications running inside Kubernetes. Through RBAC, we grant only the required permissions to these identities, avoiding unnecessary administrative access."
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-Interview question
-Why do we use ServiceAccounts?
-
-"We use ServiceAccounts to provide identities to applications running inside Kubernetes. Through RBAC, we grant only the required permissions to these identities, avoiding unnecessary administrative access."
-
-3. Kubernetes Secrets
-What is a Secret?
+## Q93. What is a Secret?
 A Secret stores sensitive information such as:
 - Database passwords
 - API tokens
 - Credentials
 - Certificates
-Secret vs ConfigMap
-ConfigMap	Secret
-Non-sensitive configuration	Sensitive configuration
-Plain configuration data	Secret data
-Used for environment variables or mounted files	Used for credentials, tokens and keys
+- --------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+## Secret vs ConfigMap
+## ConfigMap	Secret
+Non-sensitive configuration	
+Plain configuration data	
+Used for environment variables or mounted files	
+# Secret
+Sensitive configuration
+Secret data
+Used for credentials, tokens and keys
 
 Important interview point: Kubernetes Secret values are base64-encoded by default, which is not encryption. Secure access with RBAC and configure encryption at rest where appropriate.
 
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-How do you secure a Kubernetes cluster?
+## Q94. How do you secure a Kubernetes cluster?
+- "I follow least-privilege access using RBAC, use ServiceAccounts for workloads, secure sensitive information, restrict Pod communication using NetworkPolicies, scan container images, avoid privileged containers, and enable monitoring and audit logging."
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-"I follow least-privilege access using RBAC, use ServiceAccounts for workloads, secure sensitive information, restrict Pod communication using NetworkPolicies, scan container images, avoid privileged containers, and enable monitoring and audit logging."
+##  Kubernetes Troubleshooting
+## Q95. Common Pod issues
+## Issue	            Meaning	                                                   Troubleshooting
+Pending	          --> Pod not scheduled or waiting for required resources	-->    Check events, resources, PVC
+CrashLoopBackOff	--> Container repeatedly crashes	                      -->    Check logs and configuration
+ImagePullBackOff	--> Image cannot be pulled	                            -->    Check image name, registry credentials
+OOMKilled	        --> Container exceeded memory limit	                    -->    Review memory usage and limits
+Running but not Ready	--> Readiness checks or application health failing	-->    Check probes and application logs
 
-5. Kubernetes Troubleshooting
-This is especially important for DevOps interviews.
-Common Pod issues
-Issue	Meaning	Troubleshooting
-Pending	Pod not scheduled or waiting for required resources	Check events, resources, PVC
-CrashLoopBackOff	Container repeatedly crashes	Check logs and configuration
-ImagePullBackOff	Image cannot be pulled	Check image name, registry credentials
-OOMKilled	Container exceeded memory limit	Review memory usage and limits
-Running but not Ready	Readiness checks or application health failing	Check probes and application logs
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-Important commands
+## Important commands
 kubectl get pods -A
 kubectl describe pod <pod-name>
 kubectl logs <pod-name>
@@ -1066,16 +1079,19 @@ kubectl get events --sort-by=.metadata.creationTimestamp
 kubectl top pods
 kubectl top nodes
 
-Scenario: Pod is in CrashLoopBackOff. What do you do?
-Interview answer:
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-"First, I check the Pod status and describe the Pod to understand the events. Then I check current and previous container logs. I verify application configuration, environment variables, Secrets, dependencies, health probes and resource limits. After identifying the root cause, I fix it and verify that the Pod becomes Ready."
+## Q96. Scenario: Pod is in CrashLoopBackOff. What do you do?
+- "First, I check the Pod status and describe the Pod to understand the events. Then I check current and previous container logs. I verify application configuration, environment variables, Secrets, dependencies, health probes and resource limits. After identifying the root cause, I fix it and verify that the Pod becomes Ready."
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-6. Kubernetes Resource Management
-Requests vs Limits
-Requests	Limits
-Resources Kubernetes uses for scheduling	Maximum resource consumption allowed
-CPU and memory reservation for scheduling	CPU throttling or memory termination may occur when exceeded
+## Q97. Requests vs Limits
+## Requests	
+Resources Kubernetes uses for scheduling	
+CPU and memory reservation for scheduling
+## Limits
+Maximum resource consumption allowed
+CPU throttling or memory termination may occur when exceeded
 
 Example:
 resources:
@@ -1085,15 +1101,15 @@ resources:
   limits:
     cpu: "500m"
     memory: "256Mi"
+    
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
+## Q98. What happens when a container exceeds its memory limit?
+- The container may be terminated due to OOM (Out Of Memory), and Kubernetes may restart it depending on the Pod's restart policy.
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-Interview question
-What happens when a container exceeds its memory limit?
-
-The container may be terminated due to OOM (Out Of Memory), and Kubernetes may restart it depending on the Pod's restart policy.
-
-What is HPA?
-HPA automatically adjusts the number of Pod replicas based on observed metrics, such as CPU or memory utilization, when configured and supported.
+## Q99. What is HPA?
+- HPA automatically adjusts the number of Pod replicas based on observed metrics, such as CPU or memory utilization, when configured and supported.
 
 Example:
 kubectl autoscale deployment nginx \
@@ -1101,33 +1117,40 @@ kubectl autoscale deployment nginx \
   --min=2 \
   --max=10
 
-
 This configures scaling between 2 and 10 replicas with a CPU utilization target of 50%.
-HPA vs Cluster Autoscaler
-HPA	Cluster Autoscaler
-Scales Pod replicas	Scales cluster worker nodes
-Responds to workload metrics	Responds to unschedulable Pods and node utilization policies
-Workload-level scaling	Infrastructure-level scaling
 
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+## HPA vs Cluster Autoscaler
+## HPA	
+Scales Pod replicas
+Responds to workload metrics	
+Workload-level scaling	
+## Cluster Autoscaler
+	Scales cluster worker nodes
+  Responds to unschedulable Pods and node utilization policies
+  Infrastructure-level scaling
 Interview answer:
-
-"HPA increases or decreases application replicas based on metrics, whereas Cluster Autoscaler adjusts the number of worker nodes when additional node capacity is required or nodes can be removed."
-
-8. Important Kubernetes Commands — Revision
-Command	Purpose
-kubectl get all	View common resources in current namespace
-kubectl get pods -A	View Pods across namespaces
-kubectl describe pod <name>	Detailed Pod information and events
-kubectl logs <pod>	View container logs
-kubectl exec -it <pod> -- sh	Open shell inside container
-kubectl apply -f file.yaml	Apply configuration
-kubectl delete -f file.yaml	Delete resources defined in file
-kubectl rollout status deployment/<name>	Check rollout status
-kubectl rollout history deployment/<name>	View deployment revisions
-kubectl rollout undo deployment/<name>	Roll back deployment
-kubectl scale deployment <name> --replicas=3	Change replica count
-kubectl top pods	View Pod resource usage
-kubectl get events	View cluster events
+- "HPA increases or decreases application replicas based on metrics, whereas Cluster Autoscaler adjusts the number of worker nodes when additional node capacity is required or nodes can be removed."
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+## Important Kubernetes Commands 
+## Command	                                         Purpose
+kubectl get all	                                    View common resources in current namespace
+kubectl get pods -A	                                View Pods across namespaces
+kubectl describe pod <name>                        	Detailed Pod information and events
+kubectl logs <pod>	                                View container logs
+kubectl exec -it <pod> -- sh	                      Open shell inside container
+kubectl apply -f file.yaml	                        Apply configuration
+kubectl delete -f file.yaml	                        Delete resources defined in file
+kubectl rollout status deployment/<name>          	Check rollout status
+kubectl rollout history deployment/<name>         	View deployment revisions
+kubectl rollout undo deployment/<name>	            Roll back deployment
+kubectl scale deployment <name> --replicas=3	      Change replica count
+kubectl top pods	                                  View Pod resource usage
+kubectl get events	                                View cluster events
 
 They can communicate using a Service DNS name, for example:
 api-service.dev.svc.cluster.local
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+## Q100. What is Helm?
