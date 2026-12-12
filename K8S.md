@@ -1154,3 +1154,427 @@ api-service.dev.svc.cluster.local
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ## Q100. What is Helm?
+- Helm is a package manager for Kubernetes.
+- It helps us deploy, manage, upgrade, and roll back Kubernetes applications using reusable packages called Charts.
+- Instead of manually maintaining multiple Kubernetes YAML files, Helm allows us to create templates and manage application configuration centrally.
+
+Interview answer
+"Helm is a package manager for Kubernetes. It helps us manage Kubernetes manifests using reusable charts and templates. We use Helm to install, upgrade, rollback, and manage applications in Kubernetes environments."
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+## Q101. What is a Helm Chart?
+- A Helm Chart is a package containing the files and templates required to deploy an application into Kubernetes.
+- A typical Helm chart structure:
+
+myapp/
+├── Chart.yaml
+├── values.yaml
+├── templates/
+│   ├── deployment.yaml
+│   ├── service.yaml
+│   └── ingress.yaml
+└── charts/
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+## File	           Purpose
+Chart.yaml	  -->  Chart metadata, name, version
+values.yaml	  -->  Default configurable values
+templates/	  -->  Kubernetes manifest templates
+charts/	      -->  Dependencies or subcharts
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+## Q102. What is values.yaml?
+- values.yaml stores configurable parameters for the application.
+- Example:
+replicaCount: 2
+
+image:
+  repository: nginx
+  tag: "1.27"
+
+service:
+  type: ClusterIP
+  port: 80
+
+These values can be reused inside Kubernetes manifest templates.
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+## Q103. What are Helm Templates?
+- Helm templates are Kubernetes YAML files containing template expressions.
+- Example templates/deployment.yaml:
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Release.Name }}
+    spec:
+      containers:
+        - name: nginx
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          ports:
+            - containerPort: 80
+
+Here:
+- .Release.Name represents the release name.
+- .Values.replicaCount reads from values.yaml.
+- .Values.image.repository reads the image repository.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+## Q104. What is a Helm Release?
+- A Release is an installed instance of a Helm Chart in a Kubernetes cluster.
+-For example, installing the same chart into two environments can create separate releases:
+- myapp-dev
+- myapp-prod
+Each release can have its own configuration and lifecycle.
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+## Helm Commands — Important for Interviews
+## Command	                      Use
+helm version	             -->  Check Helm version
+helm repo add stable <url>	 -->  Add a chart repository
+helm repo update	         -->  Update repository metadata
+helm search repo nginx	     -->  Search charts
+helm create myapp	         -->  Create a chart scaffold
+helm lint ./myapp	         -->  Validate chart structure
+helm template myapp ./myapp	 -->  Render templates locally
+helm install myapp ./myapp	 -->  Install chart
+helm list	                 -->  List releases
+helm upgrade myapp ./myapp	 -->  Upgrade release
+helm rollback myapp 1	     -->  Roll back to revision 1
+helm uninstall myapp	     -->  Uninstall release
+helm history myapp	         -->  View release revisions
+helm get values myapp        -->  View release values
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+## Q105. You need to deploy the same application in Dev, QA, and Production. How would you use Helm?
+- "I create a reusable Helm chart and maintain environment-specific values files, such as values-dev.yaml, values-qa.yaml, and values-prod.yaml. During deployment, I pass the appropriate values file. This keeps the chart reusable and the environments configurable."
+
+Example:
+helm upgrade --install myapp ./mychart \
+  -f values-prod.yaml
+  
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+## Q106. A Helm deployment upgrade caused application issues. How do you roll back?
+- helm history myapp
+- helm rollback myapp 2
+- "I check the release history, identify the last stable revision, and roll back. Then I verify the Pods, Services, and application health."
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+## Q107. How do you validate a Helm chart before deployment?
+- helm lint ./mychart
+- helm template myapp ./mychart
+- I validate chart structure and render the templates to inspect the generated Kubernetes manifests before applying them.
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+## Q108. What is a Kubernetes upgrade?
+- A Kubernetes upgrade means moving a cluster from one supported Kubernetes version to another to get security fixes, bug fixes, and newer features.
+
+For example:
+- Control plane upgrade
+- Worker node upgrade
+- Updating compatible add-ons
+- Updating node components and workloads when required
+## Why do we upgrade Kubernetes?
+- Security patches
+- Bug fixes
+- New Kubernetes features
+- Support for current versions
+- Compatibility and maintenance
+## Important upgrade considerations
+1. Check Kubernetes version compatibility and supported upgrade paths.
+2. Review deprecated APIs.
+3. Back up important cluster data.
+4. Check add-on compatibility, such as CNI, CSI, CoreDNS and kube-proxy.
+5. Upgrade control plane and worker nodes using the platform's supported procedure.
+6. Drain and upgrade nodes carefully.
+7. Validate workloads after the upgrade.
+
+## What is kubectl drain?
+It safely marks a node unschedulable and evicts eligible Pods so maintenance can be performed.
+kubectl drain worker-1 --ignore-daemonsets
+
+## What is kubectl cordon?
+It marks a node as unschedulable for new Pods but does not evict existing Pods.
+kubectl cordon worker-1
+
+## What is kubectl uncordon?
+It allows new Pods to be scheduled on a node again.
+kubectl uncordon worker-1
+
+## Interview question: How do you upgrade a Kubernetes worker node?
+
+"First, I check cluster and node version compatibility and review the upgrade plan. I cordon and drain the node to safely move workloads, upgrade the node components or replace it with a node running the target version, then validate node readiness and application health. I repeat this gradually for other nodes, respecting PodDisruptionBudgets and workload availability."
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+## Q109. What is Kubernetes Backup?
+- Backup means creating copies of important cluster data so we can recover after accidental deletion, corruption, or failure.
+Important things to consider backing up:
+- Kubernetes cluster configuration
+- etcd data
+- Persistent application data
+- Kubernetes manifests and Helm values
+- Secrets and configuration
+- Storage snapshots
+
+## What is etcd?
+- etcd is a distributed key-value store that stores Kubernetes cluster state and configuration.
+- It stores information about Kubernetes objects such as Pods, Deployments, Services, and other cluster resources.
+
+## Interview answer:
+- "etcd is the backing datastore of Kubernetes. It stores cluster state and configuration. Backing up etcd is important for recovering the control plane state in self-managed Kubernetes clusters."
+
+## How do you back up etcd?
+- In a self-managed cluster, etcd backup can be performed using etcdctl snapshot save.
+- Example:
+ETCDCTL_API=3 etcdctl snapshot save snapshot.db
+
+In real environments, you must provide the correct endpoint, certificates, and authentication configuration.
+
+Verify snapshot:
+ETCDCTL_API=3 etcdctl snapshot status snapshot.db
+
+## How do you restore etcd?
+Restore is performed using the supported etcd snapshot restoration procedure, typically involving restoring the snapshot and bringing up etcd with the appropriate configuration.
+
+Example command:
+etcdctl snapshot restore snapshot.db
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+## Q110. What is Velero?
+- Velero is a tool used for Kubernetes backup and disaster recovery.
+- It can help back up and restore Kubernetes resources and, with supported integrations, persistent volume data.
+Typical use cases:
+- Namespace backup
+- Resource recovery
+- Migration between clusters
+- Disaster recovery
+  
+## Interview question: A namespace was accidentally deleted. How do you recover it?
+- "If backups are configured, I identify the latest valid backup and restore the namespace resources using the backup tool, such as Velero. I also verify persistent volume data recovery, Secrets, ConfigMaps, Services, and application health. I check the recovery process against the organization's RPO and RTO."
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+## Q111. What is EKS?
+- Amazon EKS stands for Amazon Elastic Kubernetes Service.
+- It is AWS's managed Kubernetes service that helps us run Kubernetes clusters without manually managing the Kubernetes control plane infrastructure.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+## Q112. EKS Troubleshooting Scenarios
+
+## Scenario 1: Pod is Pending in EKS
+Check:
+kubectl describe pod <pod-name>
+kubectl get nodes
+kubectl get events
+
+Potential reasons:
+- Insufficient node CPU or memory
+- Node selector or affinity mismatch
+- Taints and tolerations
+- PVC not bound
+- Node group capacity issue
+
+## Scenario 2: Pod cannot pull image from ECR
+Check:
+- Correct ECR image URI and tag
+- Node IAM permissions or configured image-pull credentials
+- Network access to ECR
+- ECR repository policy
+- Required endpoints or NAT connectivity
+Scenario 3: Application is not accessible externally
+Check:
+- Kubernetes Service
+- Ingress or AWS Load Balancer Controller
+- Target group health
+- Security groups
+- Subnet and load balancer configuration
+- Pod readiness and application port
+
+## Common EKS Commands
+aws eks list-clusters --region ap-southeast-1
+
+aws eks describe-cluster \
+  --name eks-myntra \
+  --region ap-southeast-1
+
+Configure kubectl:
+aws eks update-kubeconfig \
+  --name eks-myntra \
+  --region ap-southeast-1
+
+Verify:
+kubectl get nodes
+kubectl get pods -A
+kubectl get svc -A
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+## Advanced Kubernetes Scenario-Based Interview Questions
+
+1. Deployment Scenarios
+## Q1. Your application deployment is successful, but users are getting errors. What will you do?
+Investigation:
+kubectl get deployments
+kubectl get pods
+kubectl get svc
+kubectl describe deployment <deployment-name>
+kubectl logs <pod-name>
+kubectl get endpointslices
+
+Check:
+- Pod readiness
+- Application logs
+- Service selector and port
+- Ingress configuration
+- Database connectivity
+- Recent deployment changes
+Interview answer:
+- "First, I verify whether Pods are running and Ready. Then I check application logs, Service configuration, EndpointSlices, and Ingress routing. I also check dependencies such as databases. If the issue started after a deployment, I compare the changes and consider rolling back to the last stable revision."
+
+## Q2. Your Deployment is stuck during rollout. How do you troubleshoot?
+kubectl rollout status deployment/myapp
+kubectl rollout history deployment/myapp
+kubectl describe deployment myapp
+kubectl get pods
+kubectl get events
+
+Possible causes:
+- ImagePullBackOff
+- Readiness probe failure
+- Insufficient resources
+- PVC issue
+- Deployment strategy constraints
+Interview answer:
+"I inspect rollout status, Deployment events, and Pod conditions. I identify which new ReplicaSet or Pods are failing and check logs and configuration. I resolve the root cause or roll back to a healthy revision if production availability is affected."
+
+2. Scaling Scenarios
+## Q3. Application traffic increases suddenly. How will you scale it?
+- "I check CPU, memory, request load, and application performance. If horizontal scaling is appropriate, I configure HPA based on suitable metrics. I also verify that the cluster has enough node capacity. If Pods remain unschedulable because of insufficient resources, I investigate Cluster Autoscaler or the configured node scaling mechanism."
+
+Commands:
+kubectl top pods
+kubectl top nodes
+kubectl get hpa
+kubectl describe hpa
+kubectl get pods -o wide
+
+## Q4. HPA is not scaling Pods. What do you check?
+- Is Metrics Server or the required metrics provider working?
+- Are resource requests configured for CPU-based utilization?
+- Is HPA target configuration correct?
+- Are metrics available?
+- Are minimum and maximum replica values appropriate?
+- Are there scaling restrictions or errors?
+kubectl get hpa
+kubectl describe hpa <hpa-name>
+kubectl top pods
+
+3. Storage Scenarios
+## Q5. A PVC is stuck in Pending. What will you do?
+Check:
+kubectl get pvc
+kubectl describe pvc <pvc-name>
+kubectl get pv
+kubectl get storageclass
+kubectl get events
+
+Potential reasons:
+- No matching StorageClass
+- Storage provisioning failure
+- Unsupported access mode
+- Insufficient storage capacity
+- Cloud permissions or CSI driver problem
+Interview answer:
+- "I describe the PVC and check events to identify why it is not binding. I verify the StorageClass, access mode, requested capacity, and storage provisioner. In EKS, I also investigate the relevant CSI driver and AWS permissions."
+
+## Q6. A Pod is deleted. How do you ensure its database data is not lost?
+- "I use persistent storage rather than relying on the container's writable filesystem. I configure a PVC backed by a suitable PV or dynamic StorageClass. The replacement Pod mounts the same claim, so the data can persist beyond Pod deletion, subject to storage and workload configuration."
+
+4. Networking Scenarios
+## Q7. Pods are running, but the Service is not routing traffic.
+Check:
+kubectl get svc
+kubectl get pods --show-labels
+kubectl describe svc <service-name>
+kubectl get endpointslices
+kubectl get networkpolicy
+
+Possible reasons:
+- Incorrect Service selector
+- Incorrect targetPort
+- Pods not Ready
+- NetworkPolicy blocking traffic
+- CNI issue
+Answer:
+- "I verify that the Service selector matches the Pod labels and that the targetPort is correct. I inspect EndpointSlices to confirm eligible endpoints are registered. Then I check readiness, NetworkPolicies, and the cluster networking components."
+
+## Q8. DNS resolution is failing inside a Pod.
+kubectl get pods -n kube-system
+kubectl get svc -n kube-system
+kubectl logs -n kube-system deployment/coredns
+
+Check:
+- CoreDNS Pod status
+- DNS Service configuration
+- Pod DNS settings
+- Network connectivity to DNS
+- DNS configuration and policies
+Answer:
+- "I test DNS resolution from inside the affected Pod, then inspect CoreDNS health and logs. I check the DNS Service, Pod DNS configuration, and network policies or CNI issues that may block DNS traffic."
+
+5. Node Failure Scenarios
+## Q9. One worker node becomes NotReady. What happens?
+- Kubernetes detects node health problems.
+- Pods on that node may become unavailable.
+- Controllers may recreate workloads on healthy nodes.
+- Rescheduling depends on capacity, scheduling constraints, storage, and eviction behavior.
+- Stateful workloads may require additional recovery steps.
+Check:
+kubectl get nodes
+kubectl describe node <node-name>
+kubectl get pods -o wide
+kubectl get events
+
+Interview answer:
+- "I identify why the node became NotReady by checking node conditions, events, and infrastructure health. I verify workload availability on other nodes and ensure sufficient capacity. If necessary, I cordon and drain the node according to the recovery plan, then repair or replace it."
+
+## Q10. All Pods on a node are experiencing high CPU.
+kubectl top nodes
+kubectl top pods -A
+kubectl describe node <node-name>
+
+Investigate:
+- CPU-heavy applications
+- Missing or inappropriate resource limits
+- Node overcommitment
+- Unexpected workload spikes
+- Background processes
+Don't immediately restart the node; identify the root cause first.
+
+6. Production Incident Scenarios
+## Q11. A new deployment causes production downtime. What do you do?
+- "First, I focus on restoring service. I check rollout status and application health. If the new version is responsible and rollback is safe, I roll back to the previous stable revision. After service recovery, I investigate logs, configuration changes, and deployment history to identify the root cause and prevent recurrence."
+kubectl rollout history deployment/myapp
+kubectl rollout undo deployment/myapp
+kubectl rollout status deployment/myapp
+
+## Q12. A Pod is OOMKilled repeatedly.
+- "I check Pod events, memory usage, application logs, and configured resource limits. I determine whether the application has a memory leak, a workload spike, or an undersized limit. Then I correct the application or right-size resources based on observed usage rather than blindly increasing memory."
+kubectl describe pod <pod-name>
+kubectl top pod <pod-name>
+kubectl logs <pod-name> --previous
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
