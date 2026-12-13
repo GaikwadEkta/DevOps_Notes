@@ -10,6 +10,7 @@ It helps manage containers across multiple servers and provides features such as
 - Load balancing and service discovery
 - Rolling updates and rollbacks
 - Resource management
+  
 Originally developed by Google, now maintained by CNCF (Cloud Native Computing Foundation)
 # Example:
 If an application runs in multiple containers across different servers, Kubernetes manages those containers, monitors their health, and replaces failed containers automatically.
