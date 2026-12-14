@@ -148,20 +148,20 @@ Pods               -->          It is a smallest deployment unit in k8s. (we don
 - If a container crashes inside a Pod, the Kubelet and container runtime can restart it according to the Pod's restart policy.
 - If the Pod itself is deleted or fails and is managed by a Deployment or ReplicaSet, Kubernetes creates a replacement to maintain the desired replica count.
 - I would check:
-kubectl get pods
-kubectl describe pod <pod-name>
-kubectl logs <pod-name>
-kubectl get deployment
+- kubectl get pods
+- kubectl describe pod <pod-name>
+- kubectl logs <pod-name>
+- kubectl get deployment
 
 ## Q11. Your application requires three replicas, but only two Pods are running. What will Kubernetes do?
 
 - If the Pods are managed by a Deployment or ReplicaSet, Kubernetes continuously reconciles the actual state with the desired state.
 - It detects that one replica is missing and attempts to create another Pod.
 - I would troubleshoot using:
-kubectl get deployment
-kubectl get replicasets
-kubectl get pods
-kubectl describe deployment <deployment-name>
+- kubectl get deployment
+- kubectl get replicasets
+- kubectl get pods
+- kubectl describe deployment <deployment-name>
 
 - If the new Pod is not starting, I would check events, resource availability, image pull issues, and scheduling constraints.
 
