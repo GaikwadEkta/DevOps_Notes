@@ -87,6 +87,7 @@ Docker is primarily used to build and run containers, whereas Kubernetes is used
 Kubernetes architecture is divided into two major parts:
 1. Control Plane/Master Node
 2. Data plane/Worker Node
+   
 The Control Plane manages the cluster and makes decisions, while Worker Nodes run the application workloads.
 
 ## The Control Plane/Master Node contains:
@@ -99,18 +100,19 @@ The Control Plane manages the cluster and makes decisions, while Worker Nodes ru
 - Kube-proxy
 - Container Runtime
 - Pods
+  
 When we deploy an application, we send the request to the API Server. The desired state is stored in etcd. The Scheduler selects an appropriate worker node, and the Kubelet ensures the required Pods are running using the container runtime.
 
 ## Interview Answer
-"Kubernetes follows a master-worker architecture, which is now commonly referred to as Control Plane and Worker Node architecture.
-The Kubernetes architecture is divided into two major parts: Control Plane and Worker Nodes.
+- "Kubernetes follows a master-worker architecture, which is now commonly referred to as Control Plane and Worker Node architecture.
+- The Kubernetes architecture is divided into two major parts: Control Plane and Worker Nodes.
 The Control Plane is responsible for managing the cluster, making decisions, and maintaining the desired state, whereas Worker Nodes are responsible for running the application workloads.
-The Control Plane consists of four major components: API Server, etcd, Scheduler, and Controller Manager.
+- The Control Plane consists of four major components: API Server, etcd, Scheduler, and Controller Manager.
 The API Server acts as the entry point for all Kubernetes requests. etcd stores the cluster's configuration and state. The Scheduler assigns Pods to suitable Worker Nodes, and the Controller Manager continuously monitors the cluster and ensures that the desired state is maintained.
-On the Worker Node side, we have Kubelet, Container Runtime, and Kube-proxy, where deployed.
+- On the Worker Node side, we have Kubelet, Container Runtime, and Kube-proxy, where deployed.
 Kubelet communicates with the API Server and ensures that the assigned Pods are running. The Container Runtime is responsible for running containers, and Kube-proxy implements Service networking rules to enable communication between applications.
-When we deploy an application using Kubernetes, the API Server processes the request, the controllers create the required Pods, the Scheduler assigns them to Worker Nodes, and Kubelet works with the Container Runtime to start the containers.
-Kubernetes continuously monitors the cluster and provides features such as self-healing, scaling, high availability, and automated application management."
+- When we deploy an application using Kubernetes, the API Server processes the request, the controllers create the required Pods, the Scheduler assigns them to Worker Nodes, and Kubelet works with the Container Runtime to start the containers.
+- Kubernetes continuously monitors the cluster and provides features such as self-healing, scaling, high availability, and automated application management."
 
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ## Q8. What is the Control Plane in Kubernetes?
