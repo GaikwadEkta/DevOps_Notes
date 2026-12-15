@@ -20,6 +20,10 @@ If an application runs in multiple containers across different servers, Kubernet
 
 We need Kubernetes because managing containers manually becomes difficult when applications grow and run across multiple servers.
 
+"Suppose we have 20 Docker containers running in our application. Managing all these containers manually becomes difficult, especially when application traffic increases.
+
+Kubernetes helps us automate container management. It provides features like scaling, self-healing, load balancing, and automated deployment. For example, when traffic increases, Kubernetes can increase the number of application Pods based on the configured scaling mechanism."
+
 Kubernetes provides:
 ## Feature	                     Explanation
 
