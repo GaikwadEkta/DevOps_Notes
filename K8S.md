@@ -22,12 +22,19 @@ We need Kubernetes because managing containers manually becomes difficult when a
 
 Kubernetes provides:
 ## Feature	                     Explanation
+
 Container management -->	Manages multiple containers efficiently
+
 High availability  	-->   Restarts failed containers and maintains desired replicas
+
 Scalability -->           Increases or decreases application replicas
+
 Load balancing --> 	      Distributes traffic across application instances
+
 Self-healing	-->         Recreates failed Pods
+
 Automation	-->           Automates deployments, updates, and rollbacks
+
 Portability	-->           Supports cloud, on-premises, and hybrid environments
 
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------
