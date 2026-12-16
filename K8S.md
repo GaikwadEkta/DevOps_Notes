@@ -4,12 +4,7 @@
 
 Kubernetes is an open-source container orchestration platform used to automate the deployment, scaling, and management of containerized applications.
 
-It helps manage containers across multiple servers and provides features such as:
-- Automated deployment and scaling
-- Self-healing
-- Load balancing and service discovery
-- Rolling updates and rollbacks
-- Resource management
+It helps manage containers across multiple servers and provides features such as: Automated deployment and scaling, Self-healing, Load balancing and service discovery, Rolling updates and rollbacks, Resource management
   
 Originally developed by Google, now maintained by CNCF (Cloud Native Computing Foundation)
 # Example:
