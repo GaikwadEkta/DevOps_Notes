@@ -102,13 +102,13 @@ When we deploy an application, we send the request to the API Server. The desire
 - "Kubernetes follows a master-worker architecture, which is now commonly referred to as **Control Plane and Worker Node architecture**.
 - The Kubernetes architecture is divided into two major parts: Control Plane and Worker Node.
 The Control Plane is responsible for managing the cluster, making decisions, and maintaining the desired state, whereas Worker Nodes are responsible for running the application workloads.
-- The Control Plane consists of four major components: API Server, etcd, Scheduler, and Controller Manager.
+- **The Control Plane consists of four major components: API Server, etcd, Scheduler, and Controller Manager.**
 * The API Server acts as the entry point for all Kubernetes requests.
 * etcd stores the cluster's configuration and state.
 * The Scheduler assigns Pods to suitable Worker Nodes, and
 * The Controller Manager continuously monitors the cluster and ensures that the desired state is maintained.
 
-- On the Worker Node side, we have Kubelet, Container Runtime, and Kube-proxy, where deployed.
+- **On the Worker Node side, we have Kubelet, Container Runtime, and Kube-proxy, where deployed.**
 * Kubelet communicates with the API Server and ensures that the assigned Pods are running.
 * The Container Runtime is responsible for running containers, and
 * Kube-proxy implements Service networking rules to enable communication between applications.
