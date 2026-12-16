@@ -103,45 +103,21 @@ When we deploy an application, we send the request to the API Server. The desire
 - The Kubernetes architecture is divided into two major parts: Control Plane and Worker Node.
 The Control Plane is responsible for managing the cluster, making decisions, and maintaining the desired state, whereas Worker Nodes are responsible for running the application workloads.
 - **The Control Plane consists of four major components: API Server, etcd, Scheduler, and Controller Manager.**
-* The API Server acts as the entry point for all Kubernetes requests.
-* etcd stores the cluster's configuration and state.
-* The Scheduler assigns Pods to suitable Worker Nodes, and
-* The Controller Manager continuously monitors the cluster and ensures that the desired state is maintained.
+* The API Server - acts as the entry point for all Kubernetes requests. when we run **kubectl apply** request goes here
+* etcd - is Database of k8s, Stores cluster state(which pod is running, configs, secrets)
+* The Scheduler - Assigns Pods to suitable nodes(Ex. if node 1 has more cpu free --> it selects node 1), and
+* The Controller Manager - continuously monitors the cluster and ensures that the desired state is maintained.(If a pod crashes it creates a new one.)
 
 - **On the Worker Node side, we have Kubelet, Container Runtime, and Kube-proxy, where deployed.**
-* Kubelet communicates with the API Server and ensures that the assigned Pods are running.
-* The Container Runtime is responsible for running containers, and
-* Kube-proxy implements Service networking rules to enable communication between applications.
+* Kubelet - is an agent running on each Worker Node. It communicates with the API Server and ensures that the assigned Pods are running.
+* The Container Runtime - is responsible for running containers, K8s communicates with compatible runtimes through the Container Runtime Interface (CRI) and
+* Kube-proxy - implements/handles Service networking rules to enable communication between applications./ manages service traffic routing.
+* Pods - It is a smallest deployment unit in k8s. (we don't deploy containers directly in k8s, we deploy them inside pod)
 
 - When we deploy an application using Kubernetes, the API Server processes the request, the controllers create the required Pods, the Scheduler assigns them to Worker Nodes, and Kubelet works with the Container Runtime to start the containers.
 - Kubernetes continuously monitors the cluster and provides features such as self-healing, scaling, high availability, and automated application management."
 
---------------------------------------------------------------------------------------------------------------------------------------------------------------------
-## Q8. What is the Control Plane in Kubernetes?
-
-The Control Plane is the brain of Kubernetes. It manages the cluster, maintains the desired state, and makes decisions about scheduling and workload management.
-
-Its main components are:
-## Component	          Responsibility
-API Server	  -->       Entry point for Kubernetes API requests, when we run **kubectl apply** request goes here
-etcd	        -->       Database of k8s, Stores cluster state(which pod is running, configs, secrets)
-Scheduler	    -->       Assigns Pods to suitable nodes(Ex. if node 1 has more cpu free --> it selects node 1)
-Controller Manager -->	Runs controllers to maintain desired state. If a pod crashes it creates a new one.
-
--------------------------------------------------------------------------------------------------------------------------------------------------------------------
-## Q9. What is a Worker Node?
-
-A Worker Node is a machine in the Kubernetes cluster where application containers run.
-It can be a physical machine or a virtual machine.
-
-Its main components are:
-## Conponent                    Responsibility
-Kubelet            -->          Kubelet is an agent running on each Worker Node. It ensures container are running.
-Container Runtime  -->          A Container Runtime is responsible for running containers. K8s communicates with compatible runtimes through the Container Runtime Interface (CRI)
-Kube-proxy, where deployed -->  Handles networking, Manages service traffic routing
-Pods               -->          It is a smallest deployment unit in k8s. (we don't deploy containers directly in k8s, we deploy them inside pod)
-
--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ## Scenario based Questions
 
