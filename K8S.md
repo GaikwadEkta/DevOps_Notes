@@ -199,13 +199,13 @@ kubectl get pod <pod-name> -o wide
 OR
 
 **"When I execute kubectl apply -f deployment.yaml, 
-kubectl reads the YAML file and sends the configuration to the Kubernetes API Server. 
-The API Server performs authentication, authorization, and validation, and stores the desired state in etcd. 
-Then, the Deployment Controller creates a ReplicaSet, and the ReplicaSet Controller creates the required number of Pods. 
-After that, the Scheduler assigns those Pods to suitable Worker Nodes. 
-The Kubelet on the selected Worker Node communicates with the container runtime, which pulls the required image if needed and starts the containers. 
-The CNI(Container Network Interface) plugin handles Pod networking, and once the application passes its readiness checks, it becomes ready to receive traffic through a Service. 
-Finally, Kubernetes continuously monitors the application and maintains the desired state."**
+- **kubectl** reads the YAML file and sends the configuration to the Kubernetes **API Server**. 
+- The API Server performs authentication, authorization, and validation, and stores the desired state in **etcd**. 
+- Then, the **Deployment Controller** creates a ReplicaSet, and the **ReplicaSet Controller** creates the required number of Pods. 
+- After that, the **Scheduler** assigns those Pods to suitable Worker Nodes. 
+- The **Kubelet** on the selected Worker Node communicates with the container runtime, which pulls the required image if needed and starts the containers. 
+- The CNI(Container Network Interface) plugin handles Pod networking, and once the application passes its readiness checks, it becomes ready to receive traffic through a Service. 
+- Finally, Kubernetes continuously monitors the application and maintains the desired state."**
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
