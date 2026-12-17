@@ -200,43 +200,43 @@ OR
 
 - When I execute kubectl apply -f deployment.yaml, Kubernetes follows a series of steps to create and deploy the application
 
-Step 1: kubectl sends request
+**Step 1: kubectl sends request**
 
 Kubectl reads the YAML file and sends the deployment configuration as an API request to the Kubernetes API Server.
 
-Step 2: API Server validation
+**Step 2: API Server validation**
 
 The API Server performs authentication, authorization, admission checks, and validation of the requested resource.
 
-Step 3: Store desired state
+**Step 3: Store desired state**
 
 The API Server persists the accepted Deployment configuration in etcd.
 
-Step 4: Deployment Controller
+**Step 4: Deployment Controller**
 
 The Deployment Controller detects the new Deployment and creates a ReplicaSet to maintain the required number of replicas.
 
-Step 5: ReplicaSet Controller
+**Step 5: ReplicaSet Controller**
 
 The ReplicaSet Controller creates the required number of Pod objects according to the replica count specified in the Deployment.
 
-Step 6: Scheduler
+**Step 6: Scheduler**
 
 The Scheduler identifies Pods that have not been assigned to a node and selects suitable Worker Nodes based on resource availability and scheduling constraints.
 
-Step 7: Kubelet
+**Step 7: Kubelet**
 
 The Kubelet on the selected Worker Node observes the assigned Pod and instructs the container runtime to create and run the containers.
 
-Step 8: Container Runtime
+**Step 8: Container Runtime**
 
 The container runtime pulls the required image if necessary and creates and starts the containers.
 
-Step 9: Networking
+**Step 9: Networking**
 
 The Pod networking is configured by the cluster's networking components, such as the CNI plugin. Service networking is configured through the cluster's networking implementation.
 
-Step 10: Application becomes available
+**Step 10: Application becomes available**
 
 Once the application is running and passes its configured readiness checks, it can become available to receive traffic through the appropriate Service or ingress mechanism.
 
