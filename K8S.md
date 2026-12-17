@@ -114,7 +114,7 @@ The Control Plane is responsible for managing the cluster, making decisions, and
 * Kube-proxy - implements/handles Service networking rules to enable communication between applications./ manages service traffic routing.
 * Pods - It is a smallest deployment unit in k8s. (we don't deploy containers directly in k8s, we deploy them inside pod)
 
-- When we deploy an application using Kubernetes, the API Server processes the request, the controllers create the required Pods, the Scheduler assigns them to Worker Nodes, and Kubelet works with the Container Runtime to start the containers.
+- **When we deploy an application using Kubernetes, the API Server processes the request, the controllers create the required Pods, the Scheduler assigns them to Worker Nodes, and Kubelet works with the Container Runtime to start the containers.**
 - Kubernetes continuously monitors the cluster and provides features such as self-healing, scaling, high availability, and automated application management."
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------
