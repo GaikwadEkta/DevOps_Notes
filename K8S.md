@@ -282,6 +282,7 @@ Answer: NodePort, because it exposes the application through a port on the Kuber
 -LoadBalancer exposes a Kubernetes Service externally using a load balancer provided by the cloud platform or another supported infrastructure integration.
 - For example, in AWS, an appropriate Kubernetes integration can provision an AWS load balancer.
 - Example:
+
 apiVersion: v1
 kind: Service
 metadata:
@@ -313,10 +314,10 @@ NodePort.
 LoadBalancer.
 
 ## Q27. Your Service is created, but it isn't forwarding traffic to Pods. What will you check?
-kubectl get svc
-kubectl describe svc <service-name>
-kubectl get pods --show-labels
-kubectl get endpointslices
+- kubectl get svc
+- kubectl describe svc <service-name>
+- kubectl get pods --show-labels
+- kubectl get endpointslices
 
 I would verify:
 - Service selector matches Pod labels.
@@ -337,7 +338,7 @@ I would verify:
 - Examples include Fluent Bit, node-level monitoring agents, and certain networking components.
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-## Q29. Q2. What is the difference between Deployment and DaemonSet?
+## Q29. What is the difference between Deployment and DaemonSet?
 
 ## Deployment	
 - Runs a specified number of replicas	
