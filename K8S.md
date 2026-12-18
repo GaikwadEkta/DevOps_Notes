@@ -194,10 +194,6 @@ kubectl get pod <pod-name> -o wide
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ## Q16. Explain the complete flow when you execute kubectl apply -f deployment.yaml in Kubernetes.
 
-"When I execute kubectl apply, kubectl sends the YAML configuration to the API Server. The API Server validates the request and stores the desired state in etcd. The Deployment Controller creates a ReplicaSet, and the ReplicaSet Controller creates Pods. The Scheduler assigns the Pods to suitable Worker Nodes. The Kubelet communicates with the container runtime to pull images and start containers. Kubernetes then continuously monitors and reconciles the actual state with the desired state."
-
-OR
-
 **"When I execute kubectl apply -f deployment.yaml, 
 - **kubectl** reads the YAML file and sends the configuration to the Kubernetes **API Server**. 
 - The API Server performs authentication, authorization, and validation, and stores the desired state in **etcd**. 
