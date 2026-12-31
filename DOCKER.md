@@ -13,7 +13,6 @@
 **2) Why we use Docker?**
 - **"- We use Docker to containerize applications. It helps us maintain consistency across development, testing and production environments. It also provides isolation, portability and efficient resource utilization."**
 
--------------------
 **Advantages:**
 - **Portability:** Run the same containerized application across compatible environments.
 - **Lightweight:** Containers don't need a separate full guest OS.
